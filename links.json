@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "networks": {
+    "openagentic_sandbox": {
+      "oaw_directory": "https://oawmoz.github.io/oaw-directory/oaw_directory"
+    }
+  }
+}

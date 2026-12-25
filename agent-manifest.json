@@ -1,0 +1,55 @@
+{
+  "brand": "OpenAgentic Sandbox",
+  "networks": [
+    {
+      "name": "openagentic_sandbox",
+      "front_man": "sandbox_guide",
+      "hocon": "./openagentic_sandbox.network.json",
+      "description": "OpenAgentic Sandbox is a small open source test site for developers. It publishes an agent manifest and network file so any agent can check that Open Agentic Web enrollment works end to end.",
+      "tags": [
+        "agentified-website",
+        "open-agentic-web",
+        "sandbox",
+        "developer-tools"
+      ],
+      "sample_queries": [
+        "What does OpenAgentic Sandbox do?",
+        "Which files does a site need to join the Open Agentic Web?",
+        "Show the agent manifest for this site."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "peer_policy": {
+    "mode": "open",
+    "inbound": "postMessage RPC with origin checks",
+    "outbound": "consent per origin before the first contact"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "openagentic_sandbox",
+        "front_man": "sandbox_guide",
+        "aliases": [
+          "openagentic_sandbox",
+          "sandbox"
+        ],
+        "url": "openagentic_sandbox"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": false,
+    "browser_mock": false,
+    "direct_byok": true
+  }
+}
